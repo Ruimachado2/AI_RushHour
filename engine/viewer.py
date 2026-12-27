@@ -1,4 +1,5 @@
 """Viewer application."""
+
 from __future__ import annotations
 
 import argparse
@@ -11,7 +12,6 @@ import random
 import pygame
 import requests
 import websockets
-
 from common import Coordinates, Map
 
 logging.basicConfig(level=logging.DEBUG)
@@ -103,7 +103,9 @@ async def main_loop(queue):
     win = pygame.display.set_mode((480 // SCALE, 320 // SCALE))
     pygame.display.set_caption("Rush Hour - WAITING FOR GAME TO START")
 
-    draw_info(win, "Waiting for server to start a new game", (0, win.get_height() / 8), COLORS["white"])
+    draw_info(
+        win, "Waiting for server to start a new game", (0, win.get_height() / 8), COLORS["white"]
+    )
     pygame.display.update()
 
     logging.info("Waiting for map information from server")
@@ -128,7 +130,6 @@ async def main_loop(queue):
         )
 
         for x, y, piece in grid.coordinates:
-
             if piece not in COLOR_MAP:
                 COLOR_MAP[piece] = [
                     random.randint(90, 255),
@@ -186,7 +187,11 @@ async def main_loop(queue):
         pygame.display.update()
 
         for event in pygame.event.get():
-            if event.type == pygame.QUIT or event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
+            if (
+                event.type == pygame.QUIT
+                or event.type == pygame.KEYDOWN
+                and event.key == pygame.K_ESCAPE
+            ):
                 pygame.quit()
                 return
 
@@ -273,9 +278,7 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--server", help="IP address of the server", default=SERVER)
-    parser.add_argument(
-        "--scale", help="reduce size of window by x times", type=int, default=1
-    )
+    parser.add_argument("--scale", help="reduce size of window by x times", type=int, default=1)
     parser.add_argument("--port", help="TCP port", type=int, default=PORT)
     parser.add_argument(
         "--global-highscores",
@@ -290,9 +293,7 @@ if __name__ == "__main__":
     )
     arguments = parser.parse_args()
     SCALE = arguments.scale
-    GLOBAL_HIGHSCORES = (
-        arguments.grading_server if arguments.global_highscores else None
-    )
+    GLOBAL_HIGHSCORES = arguments.grading_server if arguments.global_highscores else None
 
     pygame.font.init()
 

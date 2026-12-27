@@ -1,4 +1,5 @@
 """Network Game Server."""
+
 from __future__ import annotations
 
 import argparse
@@ -8,14 +9,13 @@ import logging
 import os.path
 import random
 from collections import namedtuple
-from typing import Any, Dict, Set
+from typing import Any
 
 import requests
 import websockets
+from game import Game
 from requests import RequestException
 from websockets.legacy.protocol import WebSocketCommonProtocol
-
-from game import Game
 
 logging.basicConfig(
     level=logging.DEBUG, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
@@ -40,7 +40,7 @@ class GameServer:
         self.seed = seed
         self.game = Game()
         self.players: asyncio.Queue[Player] = asyncio.Queue()
-        self.viewers: Set[WebSocketCommonProtocol] = set()
+        self.viewers: set[WebSocketCommonProtocol] = set()
         self.current_player: Player | None = None
         self.grading = grading
         self._level = level  # game level
@@ -48,7 +48,7 @@ class GameServer:
 
         self._highscores = []
         if os.path.isfile(HIGHSCORE_FILE):
-            with open(HIGHSCORE_FILE, "r") as infile:
+            with open(HIGHSCORE_FILE) as infile:
                 self._highscores = json.load(infile)
 
     def save_highscores(self, score: int):
@@ -68,11 +68,10 @@ class GameServer:
             :MAX_HIGHSCORES
         ]
 
-
         with open(HIGHSCORE_FILE, "w") as outfile:
             json.dump(self._highscores, outfile)
 
-    async def send_info(self, game_info: Dict[str, Any], highscores: bool = False):
+    async def send_info(self, game_info: dict[str, Any], highscores: bool = False):
         """Send game info to viewer and player."""
         if not self.current_player:
             raise Exception("Will not send information if there isn't any current user")
@@ -194,7 +193,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--grading-server",
         help="url of grading server",
-        #default="http://atnog-tetriscores.av.it.pt/game",
+        # default="http://atnog-tetriscores.av.it.pt/game",
         default="",
     )
     args = parser.parse_args()
