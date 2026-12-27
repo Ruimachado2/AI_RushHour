@@ -1,10 +1,10 @@
 """Rush Hour Game Logic."""
+
 from __future__ import annotations
 
 import asyncio
 import logging
 import random
-from typing import Dict
 
 from common import Coordinates, Map, MapException
 
@@ -14,7 +14,7 @@ logger.setLevel(logging.DEBUG)
 GAME_SPEED = 10
 CRAZY_STEP = 10
 
-LEVEL: Dict[int, Map] = {}
+LEVEL: dict[int, Map] = {}
 
 
 class Game:
@@ -25,7 +25,7 @@ class Game:
         logger.info("Game")
 
         self.levels = {}
-        with open("levels.txt", "r") as f:
+        with open("levels.txt") as f:
             for lvl, map_str in enumerate(f.readlines(), start=1):
                 map = Map(map_str.strip())
                 self.levels[map.pieces] = map
@@ -71,7 +71,7 @@ class Game:
             logger.info("NEXT LEVEL: %s", self.level)
             self.dimensions = Coordinates(self.grid.grid_size, self.grid.grid_size)
             self.cursor = Coordinates(self.dimensions.x // 2, self.dimensions.y // 2)
-            
+
         except KeyError:
             logger.info("No more levels... You WIN!")
             self.stop()
@@ -114,7 +114,9 @@ class Game:
         if self._step % CRAZY_STEP == 0:
             try:
                 _, _, random_piece = random.choice(self.grid.coordinates)
-                random_direction = random.choice([Coordinates(0,-1), Coordinates(0, 1), Coordinates(-1, 0), Coordinates(1, 0)])
+                random_direction = random.choice(
+                    [Coordinates(0, -1), Coordinates(0, 1), Coordinates(-1, 0), Coordinates(1, 0)]
+                )
                 self.grid.move(random_piece, random_direction)
                 logger.debug("Crazy driver: %s moved %s", random_piece, random_direction)
                 if random_piece == self._selected:
@@ -143,16 +145,10 @@ class Game:
                     elif self._lastkeypress == "a" and self.cursor.x > 0:
                         self.grid.move(self._selected, Coordinates(-1, 0))
                         self.cursor.x -= 1
-                    elif (
-                        self._lastkeypress == "s"
-                        and self.cursor.y + 1 < self.dimensions.y
-                    ):
+                    elif self._lastkeypress == "s" and self.cursor.y + 1 < self.dimensions.y:
                         self.grid.move(self._selected, Coordinates(0, 1))
                         self.cursor.y += 1
-                    elif (
-                        self._lastkeypress == "d"
-                        and self.cursor.x + 1 < self.dimensions.x
-                    ):
+                    elif self._lastkeypress == "d" and self.cursor.x + 1 < self.dimensions.x:
                         self.grid.move(self._selected, Coordinates(1, 0))
                         self.cursor.x += 1
                 except MapException as exc:
@@ -162,13 +158,9 @@ class Game:
                     self.cursor.y -= 1
                 elif self._lastkeypress == "a" and self.cursor.x > 0:
                     self.cursor.x -= 1
-                elif (
-                    self._lastkeypress == "s" and self.cursor.y + 1 < self.dimensions.y
-                ):
+                elif self._lastkeypress == "s" and self.cursor.y + 1 < self.dimensions.y:
                     self.cursor.y += 1
-                elif (
-                    self._lastkeypress == "d" and self.cursor.x + 1 < self.dimensions.x
-                ):
+                elif self._lastkeypress == "d" and self.cursor.x + 1 < self.dimensions.x:
                     self.cursor.x += 1
 
         # Test victory:

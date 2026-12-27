@@ -1,0 +1,24 @@
+[project]
+name = "ai-rushhour"
+version = "1.0.0"
+description = "An agent that solves Rush Hour as fast as possible, with every iteration replayable"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+# The 2022 submission is a historical artefact: never reformat or "fix" it.
+extend-exclude = ["solvers/v0_original"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Code handed out with the course: formatted, but otherwise left as it was.
+"engine/*" = ["E501", "B007"]

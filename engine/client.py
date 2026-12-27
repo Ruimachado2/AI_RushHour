@@ -1,4 +1,5 @@
 """Example client."""
+
 import asyncio
 import getpass
 import json
@@ -16,7 +17,6 @@ pygame.display.set_icon(program_icon)
 async def agent_loop(server_address="localhost:8000", agent_name="student"):
     """Example client loop."""
     async with websockets.connect(f"ws://{server_address}/player") as websocket:
-
         # Receive information about static game properties
         await websocket.send(json.dumps({"cmd": "join", "name": agent_name}))
 

@@ -1,4 +1,5 @@
 """Common data structures. Can be used by any module."""
+
 from __future__ import annotations
 
 import math
@@ -87,7 +88,7 @@ class Map:
             return Coordinates(a.x + b.x, a.y + b.y)
 
         for pos in piece_coord:
-            if not self.get(sum(pos, direction)) in [piece, self.empty_tile]:
+            if self.get(sum(pos, direction)) not in [piece, self.empty_tile]:
                 raise MapException("Blocked piece")
 
         for pos in piece_coord:
@@ -99,9 +100,7 @@ class Map:
 
     def test_win(self):
         """Test if player_car has crossed the left most column."""
-        return any(
-            [c.x == self.grid_size - 1 for c in self.piece_coordinates(self.player_car)]
-        )
+        return any([c.x == self.grid_size - 1 for c in self.piece_coordinates(self.player_car)])
 
 
 """ TODO move to tests
