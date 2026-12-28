@@ -78,6 +78,33 @@ right.
 
 v6, but any random move triggers a new search, not only one that blocks the plan.
 
-**Result:** fewest ticks on average, by a small margin (about 0.4 % over v5-w2 on an
+**Result:** fewest ticks on average on a fast, idle machine, by a small margin (about 0.4 % over v5-w2 on an
 idle machine). It buys fewer keys with more thinking, so on a slower machine the
 advantage disappears.
+
+## v8: re-solve exactly over the cars that matter
+
+[`v8_polish`](../solvers/v8_polish)
+
+v5-w2 finds a plan, then v2's exact search runs again with every car the plan never moves
+turned into a wall.
+
+**Result:** rejected. With no time limit it needs 11 126 keys over all levels, against
+11 127 for the exact search and 11 250 for v5-w2. Searching costs far more than it saves.
+
+## v9: one label per board and car just moved
+
+[`v9_piece_labels`](../solvers/v9_piece_labels)
+
+**Result:** rejected. 11 160 keys, but about a minute of search.
+
+## v10: press first, think afterwards
+
+[`v10_press_first`](../solvers/v10_press_first)
+
+v7, except that when the current plan still works, its next key is sent before the new
+search starts.
+
+**Result:** matches v7 when searches fit inside a tick, and loses fewer ticks when they
+do not.
+

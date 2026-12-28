@@ -46,6 +46,7 @@ class Result:
     levels_completed: int = 0
     levels_total: int = 0
     compute_seconds: float = 0.0
+    late_ticks: int = 0  # ticks that passed while the agent was still thinking
     level_ticks: dict[int, int] = field(default_factory=dict)
 
     @property
@@ -126,6 +127,7 @@ class SimulatedSocket:
         self._clock += elapsed * TICKS_PER_SECOND * self.compute_scale
         while self.result.ticks + 1 <= self._clock and not self.closed:
             self._tick()
+            self.result.late_ticks += 1
 
     async def recv(self) -> str:
         self._account_thinking()
@@ -144,3 +146,6 @@ class SimulatedSocket:
         if data.get("cmd") == "key":
             key = data.get("key") or ""
             self._pending_key = key[:1]
+        # Work done after sending also takes time; it is only free while the agent
+        # would have been waiting for the next state anyway.
+        self._received_at = time.perf_counter()

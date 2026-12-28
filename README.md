@@ -15,7 +15,8 @@ repository and can be replayed.
 | 2022 submission (`v0`) | 12 465 | 20:46 |
 | Fastest version (`v7`) | 11 462 | 19:06 |
 
-8 % faster. See [benchmarks](docs/benchmarks.md) for how this was measured.
+8 % faster. On a slower machine v7 loses its narrow lead to `v5-w2` and `v10`. See
+[benchmarks](docs/benchmarks.md) for how this was measured.
 
 ## Setup
 

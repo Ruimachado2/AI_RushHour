@@ -87,7 +87,8 @@ middle. So about 11 100 ticks is the floor without help from random moves.
 ## The three best over twenty seeds
 
 `python -m rushhour.bench v5-w2 v6 v7 --logical --seeds 1 ... 20`: key presses only,
-thinking time added afterwards at 10 ticks per second.
+thinking time added afterwards at 10 ticks per second. That overstates the cost, since a
+search shorter than a tick is free; treat the total as an upper bound.
 
 | Version | Ticks, keys only | Thinking | Total | Difference in keys from v5-w2 |
 | --- | ---: | ---: | ---: | ---: |
@@ -96,3 +97,25 @@ thinking time added afterwards at 10 ticks per second.
 | v7 | 11 441 | 7.0 s | 11 511 | −34 ± 11 (fewer on 15 of 20 seeds) |
 
 (± is one standard error.)
+
+## v8 to v10, three seeds, slower machine
+
+`python -m rushhour.bench v5-w2 v7 v8 v9 v10 --seeds 1 2 3`. "Lost" counts ticks that
+went by while the agent was still searching.
+
+| Version | Mean ticks | Lost to thinking | Search |
+| --- | ---: | ---: | ---: |
+| v10 | 11 517 | 62 | 12 s |
+| v5-w2 | 11 527 | 39 | 8 s |
+| v7 | 11 585 | 114 | 18 s |
+| v9 | 11 985 | 644 | 69 s |
+| v8 | 13 027 | 1 613 | 166 s |
+
+v5-w2, v7 and v10 are within 1 % of each other, and their order depends on the machine.
+
+## How much is left
+
+The exact search with thinking time ignored and no extra replanning (`v3 --logical`,
+seeds 1 to 3) averages 11 454 ticks, about the same as v7 gets by replanning. Combining
+both could save perhaps another 1 %.
+

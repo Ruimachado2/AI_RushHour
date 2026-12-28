@@ -10,7 +10,7 @@ Every decision in this project follows from these rules, all taken from
 | A car only moves along its own axis, one cell per key. | A long slide of one car is cheap: one select, then one key per cell. |
 | A level is won the moment the red car `A` touches the right edge. | The last move needs no release. |
 | Every 10th tick a random car is pushed one cell, if it can (the *crazy step*). | A plan can be spoiled, or helped, at any time. |
-| The server does not wait for the agent. | Thinking costs ticks: 1 s of search = 10 ticks. |
+| The server does not wait for the agent. | A search costs the whole ticks it overruns. One shorter than a tick is free. |
 | A level times out after `movements + 600` ticks. | Not a concern for any current version. |
 
 So, for a whole game:

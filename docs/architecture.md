@@ -8,6 +8,9 @@
       v5_board_labels/ one label per board (also v5-w*)
       v6_grip/         grab-cell optimisation on top of v5
       v7_replan/       executor that replans after random moves
+      v8_polish/       exact re-solve over the cars that matter
+      v9_piece_labels/ one label per (board, car just moved)
+      v10_press_first/ executor that sends the key before replanning
     rushhour/
       registry.py      name -> how to build and run each iteration
       sim.py           headless simulator around engine/game.py
@@ -27,10 +30,10 @@ A version is a planner plus a few switches in [`registry.py`](../rushhour/regist
 
 ## Adding an iteration
 
-1. Create `solvers/v8_something/`. Import from earlier folders if useful; do not edit
+1. Create `solvers/v11_something/`. Import from earlier folders if useful; do not edit
    them.
 2. Add one `Version(...)` line to the registry. The tests pick it up.
-3. Run `python -m rushhour.bench v5-w2 v8 --seeds 1 2 3 4 5`.
+3. Run `python -m rushhour.bench v7 v11 --seeds 1 2 3 4 5`.
 4. Record the decision and its outcome in [decisions.md](decisions.md), adopted or not.
 
 The folders that later versions import from (`v1_bitboard`, `v2_keystroke`,
