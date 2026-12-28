@@ -66,6 +66,7 @@ def main(argv=None):
                     "levels_completed": r.levels_completed,
                     "ticks": r.ticks,
                     "compute_seconds": round(r.compute_seconds, 2),
+                    "late_ticks": r.late_ticks,
                     "score": r.score,
                     "level_ticks": r.level_ticks,
                 }

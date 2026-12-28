@@ -13,6 +13,9 @@ from solvers.v2_keystroke import search as v2_search
 from solvers.v5_board_labels import search as v5_search
 from solvers.v6_grip import search as v6_search
 from solvers.v7_replan.executor import ReplanningAgent
+from solvers.v8_polish import search as v8_search
+from solvers.v9_piece_labels import search as v9_search
+from solvers.v10_press_first.executor import PressFirstAgent
 
 
 @dataclass(frozen=True)
@@ -49,6 +52,8 @@ class Version:
                 key = agent.act(state)
                 if key:
                     await socket.send(json.dumps({"cmd": "key", "key": key}))
+                if hasattr(agent, "after_send"):
+                    agent.after_send()
         except GameOver:
             return
 
@@ -86,6 +91,17 @@ _ALL = [
         v6_search.plan,
         drop_stale=True,
         agent=ReplanningAgent,
+    ),
+    Version(
+        "v8", "v5-w2, then exact search over the cars it moved", v8_search.plan, drop_stale=True
+    ),
+    Version("v9", "one label per (board, car just moved)", v9_search.plan, drop_stale=True),
+    Version(
+        "v10",
+        "v7, but send the key before replanning",
+        v6_search.plan,
+        drop_stale=True,
+        agent=PressFirstAgent,
     ),
 ]
 

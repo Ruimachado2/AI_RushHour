@@ -54,10 +54,16 @@ v0 stays an exact replay.
 | D18 | Weight 2 for v5 and later. | Weights 1 to 3 are within noise of each other; 2 searches quickly without losing keys. | Adopted (`v5-w2`). |
 | D19 | Choose the grab cell of each car with hindsight. | The nearest cell might not be the best for the next move. | **v6**: rejected. Without random moves it needs exactly as many ticks as v5-w2. |
 | D20 | Replan after every random move. | A random move can open a shortcut. | **v7**: adopted, narrowly. 34 ± 11 fewer key ticks over 20 seeds for about 2 s more thinking. |
+| D21 | Re-solve the v5 plan exactly over only the cars it moves. | Those are nearly always the cars that matter. | **v8**: rejected. Reaches the optimal key count, but loses about 1 500 ticks to searching. |
+| D22 | One label per (board, car just moved). | A middle ground between v5 and v2. | **v9**: rejected. Some keys saved, hundreds of ticks lost. |
+| D23 | Send the key first, replan during the wait for the next state. | The wait is free time. | **v10**: kept as an alternative to v7. Equal on a fast machine, better on a slow one. |
+| D24 | Use the spare part of the first tick to re-solve exactly. | It costs nothing. | Not built: within 0.09 s only 11 of 57 levels finish, saving 8 keys in total. |
 
 ## Ideas not tried
 
 * A compiled search (C, Rust, Numba). It would make the exact search affordable, but
   stops being a like-for-like comparison with 2022.
-* Following a quick first plan while a better one is computed in the background.
+* Following a quick first plan while a better one is computed in a second process. The
+  most promising idea left in pure Python: up to about 100 keys could be saved, less in
+  practice because random moves disturb the board in the meantime.
 * Using the upcoming random move: not possible, the agent cannot know the server's seed.
